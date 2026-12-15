@@ -11,7 +11,9 @@
   </div>
 
   <div class="small-multiples">
-    <h2 class="trends-title">Platform Availability Trends</h2>
+    <h2 class="trends-title" style="margin: 0 0">
+      Platform Availability Trends
+    </h2>
 
     <div class="chart">
       <iframe

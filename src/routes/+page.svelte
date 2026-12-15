@@ -19,7 +19,9 @@
 </svelte:head>
 <SiteShell {title}>
   <div class="mta">
-    <h1>Assessing MTA Accessibility</h1>
+    <h1 style="text-align: left;line-height:2rem">
+      Assessing MTA Accessibility
+    </h1>
 
     <p>
       <strong class="intro-emphasis">My dad's in a wheelchair.</strong>
@@ -67,15 +69,12 @@
       >
         complain
       </a>
-      that the MTA leaves much to be desired for disabled riders.
-    </p>
-    <p>
-      Where I live, the nearest ADA-compliant station is a half mile away, and
-      the next two nearest options are each roughly a mile away. It presents an
-      obvious and significant challenge for mobility-limited riders, and despite
-      the upward trend, many commuters remain left out. And while 90%
-      reliability systemwide can <i>seem</i> good, it does also suggest a one-in-ten
-      chance that someone in a wheelchair won't be able to get to their train.
+      that there's still gains to be made for disabled riders. 90% reliability systemwide
+      can <i>seem</i> good, it does also suggest a one-in-ten chance that someone
+      in a wheelchair won't be able to actually get to their train. Where I live
+      in Central Brooklyn, the nearest ADA station is a half mile away, and the next
+      two nearest stations are each a mile away. That's an obvious challenge for
+      riders who need step-free access.
     </p>
 
     <MapAndSparklines />
@@ -146,3 +145,151 @@
     </div>
   </div>
 </SiteShell>
+
+<style>
+  .mta {
+    padding: 0 0 6rem;
+    margin-top: 5.5rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: justify;
+  }
+
+  .mta .intro-emphasis {
+    font-weight: 600;
+  }
+
+  .mta :global(.trends-title) {
+    margin-top: 0;
+    padding-top: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  .mta :global(iframe) {
+    display: block;
+    margin: 0;
+    border: none;
+  }
+
+  .mta a {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  .mta a:hover {
+    color: rgb(255, 0, 212);
+    text-decoration: underline;
+  }
+
+  .mta :global(.layout),
+  .mta :global(.side-by-side) {
+    display: flex;
+    gap: 20px;
+  }
+
+  .mta :global(.layout) {
+    margin: 0 auto;
+  }
+
+  .mta :global(.side-by-side) {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .mta :global(.top-chart),
+  .mta :global(.chart) {
+    height: auto;
+    padding: 12px;
+    border: black solid 1px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .mta :global(.top-chart),
+  .mta :global(.small-multiples) {
+    margin: 1.5rem 0;
+  }
+
+  .mta :global(#hero-chart) {
+    width: 100%;
+  }
+
+  .mta :global(#hero-chart iframe) {
+    width: 800px;
+    height: 504px;
+  }
+
+  .mta :global(.small-multiples) {
+    display: flex;
+    flex: 0 0 35%;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .mta :global(.chart) {
+    overflow: hidden !important;
+  }
+
+  .mta :global(.small-multiples iframe) {
+    max-height: 144px;
+    overflow: hidden !important;
+  }
+
+  .mta p {
+    margin-top: 1rem;
+    font-size: 1.15rem;
+    line-height: 1.65rem;
+  }
+
+  .mta :global(.side-by-side .top-chart) {
+    height: 450px;
+  }
+
+  .mta :global(.side-by-side .top-chart iframe) {
+    height: 100%;
+  }
+
+  .colophon {
+    margin: 2rem 0.25em;
+    font-size: 0.775rem;
+  }
+
+  @media (max-width: 768px) {
+    .mta :global(.layout),
+    .mta :global(.side-by-side) {
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .mta :global(.top-chart),
+    .mta :global(.chart) {
+      width: 100%;
+      padding: 0.8rem;
+    }
+
+    .mta :global(.top-chart iframe),
+    .mta :global(.chart iframe) {
+      width: 100% !important;
+      max-height: 500px;
+    }
+
+    .mta :global(#hero-chart) {
+      padding: 0;
+    }
+
+    .mta :global(#hero-chart iframe) {
+      height: 300px;
+    }
+
+    .mta :global(.small-multiples) {
+      flex: 1 1 auto;
+      max-width: 100%;
+    }
+
+    .mta :global(.small-multiples h2) {
+      margin-bottom: 0.5rem;
+      font-size: 1.3rem;
+    }
+  }
+</style>
