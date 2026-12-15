@@ -292,6 +292,12 @@ strong {
   text-decoration: underline;
 }
 
+.mta a:hover {
+  color: inherit;
+  text-decoration: underline;
+  color: rgb(255, 0, 212);
+}
+
 .mta .layout,
 .mta .side-by-side {
   display: flex;
@@ -332,7 +338,7 @@ strong {
 
 .mta .small-multiples {
   display: flex;
-  flex: 0 0 40%;
+  flex: 0 0 35%;
   flex-direction: column;
   gap: 15px;
 }
@@ -342,8 +348,8 @@ strong {
 }
 
 .mta .small-multiples iframe {
-  max-height: 120px;
-  overflow: hidden;
+  max-height: 144px;
+  overflow: hidden !important;
 }
 
 .mta p {

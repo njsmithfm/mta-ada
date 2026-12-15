@@ -1,6 +1,9 @@
 <script>
   import { onMount } from "svelte";
   import SiteShell from "#lib/components/SiteShell.svelte";
+  import Outages from "#lib/components/Outages.svelte";
+  import MapAndSparklines from "#lib/components/MapAndSparklines.svelte";
+  import HeroChart from "#lib/components/HeroChart.svelte";
   const title = "MTA Accessibility";
   onMount(() => {
     const script = document.createElement("script");
@@ -20,111 +23,67 @@
 
     <p>
       <strong class="intro-emphasis">My dad's in a wheelchair.</strong>
-      Which means that if he were ever to visit me in NYC, I'd have to think through
-      ways for us to get around easily. Knowing that MTA data is often publicly avaialable,
-      I took the opportunity to build a data-dashboard-story summarizing the day-to-day
-      operability the ADA equipment in New York's MTA subway stations.
+      If he were ever to visit me in Brooklyn, we'd have to find ways to get around.
+      This led me to get into the weeds about how often someone needing ADA equipment
+      can actually utilize it, when they get to their subway stop.
     </p>
     <p>
-      I live in Brooklyn, and in my first exploration of the MTA's accessible
-      stations, I was happy to find that Brooklyn's ADA stations are arguably
-      the most reliable, and come closest to 100% operability on average over
+      The good news is that Brooklyn's ADA platforms are arguably the most
+      reliably accessible, and come closest to 100% operability on average over
       the last 7 years.
     </p>
-    <div id="hero-chart" class="top-chart">
-      <iframe
-        title="Is Brooklyn the MTA's Most Reliably ADA-Friendly Borough?"
-        aria-label="Scatter Plot"
-        id="datawrapper-chart-SmHQc"
-        src="https://datawrapper.dwcdn.net/SmHQc/6/"
-        scrolling="no"
-        data-external="1"
-      ></iframe>
-    </div>
+    <HeroChart />
 
     <p>
-      However, there is split opinion on these figures. Proportionally, all
-      boroughs do perform consistently above 90% in the above graph, with an
-      upward trend since around 2020.<sup>
-        <a class="footnote-ref" href="#fn-1">1</a>
-      </sup>
-      This is promising, sure, but many still
+      Upfront, some clarifying definitions: the MTA has different datasets
+      measuring platform availability and equipment operability. Platform
+      availability is defined as <a
+        href="https://data.ny.gov/api/views/thh2-syn7/files/27c063c5-0ea9-4ad1-9a15-e2b2eb3f27c8?download=true&filename=MTA_SubwayAccessibleStationPlatformAvailability_Overview.pdf"
+        target="_blank"
+      >
+        "the percentage of time during each month that the average platform at
+        accessible stations is available to passengers who need step-free
+        access."
+      </a>
+
+      Made available separately is the data on each and every elevator and
+      escalator within the MTA system. Elevator and escalator availability is
+      defined as
+      <a
+        href="https://data.ny.gov/api/views/rc78-7x78/files/440362af-c86b-4a74-b402-b9ef2a1c8862?download=true&filename=MTA_SubwayElevatorAndEscalatorAvailability_Overview.pdf"
+        target="_blank"
+      >
+        "the percentage of time that elevators or escalators are operational."
+      </a>
+    </p>
+
+    <p>
+      However, there's split opinion on these figures. Proportionally, all
+      boroughs do perform consistently above 90% platform availability, with an
+      upward trend since around 2020. This is promising, sure, but many still
       <a
         href="https://www.newschoolfreepress.com/2024/04/15/the-new-york-city-subway-remains-largely-inaccessible-to-the-disabled-community/"
         target="_blank"
       >
         complain
       </a>
-      that the MTA leaves much to be desired for the disabled community.
+      that the MTA leaves much to be desired for disabled riders.
     </p>
     <p>
       Where I live, the nearest ADA-compliant station is a half mile away, and
       the next two nearest options are each roughly a mile away. It presents an
       obvious and significant challenge for mobility-limited riders, and despite
-      the upward trend in operability shown up top, many commuters remain left
-      out. And while 90% reliability systemwide can
-      <i>seem</i> good, it does also suggest a one-in-ten chance that someone in
-      a wheelchair won't be able to get to their train.
+      the upward trend, many commuters remain left out. And while 90%
+      reliability systemwide can <i>seem</i> good, it does also suggest a one-in-ten
+      chance that someone in a wheelchair won't be able to get to their train.
     </p>
 
-    <div class="layout">
-      <div class="top-chart">
-        <div id="datawrapper-vis-9oGDF">
-          <noscript>
-            <img
-              src="https://datawrapper.dwcdn.net/9oGDF/full.png"
-              alt="ADA‑Approved Subway Stations (Symbol map)"
-            />
-          </noscript>
-        </div>
-      </div>
-
-      <div class="small-multiples">
-        <h2 class="trends-title">12-Month Operability Trends</h2>
-
-        <div class="chart">
-          <iframe
-            title="12-Month ADA Operability Trend: The Bronx"
-            src="https://datawrapper.dwcdn.net/IJXO5/"
-            loading="lazy"
-          ></iframe>
-        </div>
-        <div class="chart">
-          <iframe
-            title="12-Month ADA Operability Trend: Manhattan"
-            src="https://datawrapper.dwcdn.net/3wJkX/"
-            loading="lazy"
-          ></iframe>
-        </div>
-
-        <div class="chart">
-          <iframe
-            title="12-Month ADA Operability Trend: Queens"
-            src="https://datawrapper.dwcdn.net/cec6j/"
-            loading="lazy"
-          ></iframe>
-        </div>
-        <div class="chart">
-          <iframe
-            title="12-Month ADA Operability Trend: Brooklyn"
-            src="https://datawrapper.dwcdn.net/gcDaE/"
-            loading="lazy"
-          ></iframe>
-        </div>
-        <div class="chart">
-          <iframe
-            title="12-Month ADA Operability Trend: Systemwide"
-            src="https://datawrapper.dwcdn.net/aveGu/"
-            loading="lazy"
-          ></iframe>
-        </div>
-      </div>
-    </div>
+    <MapAndSparklines />
 
     <p>
       The borough sparklines next to the map above show how often on average
       (calculated by minutes of operability in a 24-hour-day) the ADA-equipped
-      stations in that borough are functioning, expressed as a percentage.
+      stations in that borough are accessible, expressed as a percentage.
       Lawsuits against the MTA
       <a
         href="https://www.nycourts.gov/REPORTER/3dseries/2020/2020_03203.htm"
@@ -145,29 +104,7 @@
       means the numbers shown may already be inflated on first impression.
     </p>
 
-    <div class="side-by-side">
-      <div class="top-chart">
-        <iframe
-          title="Cumulative ADA Equipment Outages 2019‑Present (Timeline)"
-          aria-label="Area Chart"
-          src="https://datawrapper.dwcdn.net/26ViL/1/?embed=yes"
-          scrolling="no"
-          data-external="1"
-        >
-        </iframe>
-      </div>
-
-      <div class="top-chart">
-        <iframe
-          title="ADA Equipment Outages 2019‑Present (Boroughs)"
-          aria-label="Grouped column chart"
-          src="https://datawrapper.dwcdn.net/sREHy/4/?embed=yes"
-          scrolling="no"
-          data-external="1"
-        >
-        </iframe>
-      </div>
-    </div>
+    <Outages />
     <p>
       Then there's the outage data. Unscheduled failures run nearly double the
       scheduled ones across most boroughs (except The Bronx, unscheduled
@@ -177,22 +114,12 @@
       when maintenance schedules shifted in ways that changed what got counted
       as "operability."
     </p>
-
     <p>
       To sum up, the upward trend, the borough-by-borough breakdown, the daily
       operability figures are all encouraging, but still limited. For
       straphangers who depend on ADA equipment, there's still plenty of room for
       improvement.
     </p>
-
-    <div class="footnotes">
-      <sup id="fn-1">
-        <strong>1.</strong> It is important to note that Staten Island doesn't appear
-        in these figures. The Staten Island Railway is separate from the New York
-        City subway, and so the MTA does not include it in their equipment operability
-        data.
-      </sup>
-    </div>
 
     <hr style="margin-top:1.5rem" />
 
