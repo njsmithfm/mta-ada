@@ -179,7 +179,6 @@
 
   .mta a:hover {
     color: rgb(255, 0, 212);
-    text-decoration: underline;
   }
 
   .mta :global(.layout),
