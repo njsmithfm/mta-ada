@@ -93,7 +93,7 @@
       "nearly 80% of New York City's subway stations (360 out of 472) are not equipped
       with any vertical accessibility, other than stairs."
     </p>
-
+    <!-- 
     <p>
       The 2022 dip in citywide operability (the notable anomaly in an otherwise
       upward trend) could also indicate that the MTA's reporting contains blind
@@ -101,10 +101,10 @@
       availability estimates: elevators out for capital rehabilitation, and
       "most third-party elevators" are simply excluded from the count. This
       means the numbers shown may already be inflated on first impression.
-    </p>
-
-    <Outages />
-    <p>
+    </p> -->
+    <!-- 
+    <Outages /> -->
+    <!-- <p>
       Then there's the outage data. Unscheduled failures run nearly double the
       scheduled ones across most boroughs (except The Bronx, unscheduled
       equipment outages number only around two thousand more than scheduled
@@ -112,12 +112,11 @@
       it might simply reflect a year when the agency reported differently, or
       when maintenance schedules shifted in ways that changed what got counted
       as "operability."
-    </p>
+    </p> -->
     <p>
-      To sum up, the upward trend, the borough-by-borough breakdown, the daily
-      operability figures are all encouraging, but still limited. For
-      straphangers who depend on ADA equipment, there's still plenty of room for
-      improvement.
+      The upward trend, the borough-by-borough breakdown, the daily operability
+      figures are all encouraging, but still limited. For straphangers who
+      depend on ADA equipment, there's still plenty of room for improvement.
     </p>
 
     <hr style="margin-top:1.5rem" />
@@ -136,7 +135,10 @@
         >
           GitHub Actions
         </a>. The small multiples above
-        <a href="https://github.com/njsmithfm/MTA_ADA" target="_blank">
+        <a
+          href="https://github.com/njsmithfm/mta-ada/blob/main/.github/workflows/weekly-update.yml"
+          target="_blank"
+        >
           update automatically each Monday
         </a>
         to extract any new data from the NYC Open Data portal using Python, Datawrapper's
