@@ -123,8 +123,8 @@
 
     <div class="colophon">
       <address>
-        This project has benefitted from Ben Welsh's many excellent tutorials,
-        namely
+        Like my other work, this project has benefitted from Ben Welsh's
+        tutorials, namely on
         <a href="https://palewi.re/docs/first-automated-chart/" target="_blank">
           automating Datawrapper charts
         </a>
@@ -133,13 +133,13 @@
           href="https://palewi.re/docs/go-big-with-github-actions/index.html"
           target="_blank"
         >
-          GitHub Actions
+          using GitHub Actions
         </a>. The small multiples above
         <a
           href="https://github.com/njsmithfm/mta-ada/blob/main/.github/workflows/weekly-update.yml"
           target="_blank"
         >
-          update automatically each Monday
+          update each Monday
         </a>
         to extract any new data from the NYC Open Data portal using Python, Datawrapper's
         API, and GitHub Actions.
